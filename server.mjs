@@ -50,7 +50,7 @@ async function localPreview(url, variant) {
 
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
-  if (req.method === "GET" && (path === "/" || path === "/repro/missing-evening-handoff")) {
+  if (req.method === "GET" && path === "/") {
     res.writeHead(302, { location: route });
     return res.end();
   }

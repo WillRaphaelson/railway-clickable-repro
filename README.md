@@ -21,6 +21,10 @@ npm start
 
 [Open the checkout repro](http://localhost:8080/repro/checkout-repeated-hour), choose **Open repro**, then select **Replay both checkouts**. Switch the affected build to an ordinary night and advance it again. Each side starts from the same deterministic 1,044-event trace. The launcher exposes the matching fingerprint and a JSON download. All shoppers, accounts, grocery transactions, and payments in the demo are fixtures.
 
+## Search the checkout states
+
+Run `npm run explore` to replay the 192 combinations of basket history, price approval, clock timing, rewards account, item removal, and capture retry against both builds. The summary shows which choices appeared in the 12 affected mismatches and verifies there are zero on the patched build. Run `node explore.mjs --json` for all paths and their outcomes.
+
 ## Run it with Railway sandboxes
 
 Use a dedicated Railway project for the demo. The previews join its private network to publish their public HTTPS routes.
