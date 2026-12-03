@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { checkpointName, matches, previewPort, startCommand, waitForPreview } from "./railway-sandbox.mjs";
+import { checkpointName, readPreview, previewPort, startCommand, waitForPreview } from "./railway-sandbox.mjs";
 
 const run = promisify(execFile);
 
@@ -39,7 +39,7 @@ export async function waitForRunning(id) {
 }
 
 export async function openPreview(variant, previous) {
-  if (previous && await matches(previous.url, variant)) {
+  if (previous && await readPreview(previous.url, variant)) {
     const alive = await railway("exec", "--id", previous.id, "--timeout", "10", "--", "true")
       .then(() => true, () => false);
     if (alive) return previous;

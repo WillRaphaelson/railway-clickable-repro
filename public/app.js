@@ -1,11 +1,21 @@
 const form = document.querySelector("#launch");
 const key = document.querySelector("#key");
 const button = document.querySelector("#open");
+const play = document.querySelector("#play");
 const status = document.querySelector("#status");
 const gated = document.body.dataset.gated === "true";
 let access = "";
 
 document.querySelector("#lock").hidden = !gated;
+
+play.addEventListener("click", () => {
+  for (const frame of document.querySelectorAll(".panel iframe")) {
+    const url = new URL(frame.src);
+    url.searchParams.set("clock", "fallback");
+    url.searchParams.set("step", "4");
+    frame.src = url;
+  }
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -33,6 +43,14 @@ form.addEventListener("submit", async (event) => {
     access = key.value || access;
     key.value = "";
     document.querySelector("#lock").hidden = true;
+    const count = document.querySelector("#trace-count");
+    count.textContent = new Intl.NumberFormat("en-US").format(result.bug.steps) + " actions replayed per build";
+    count.hidden = false;
+    document.querySelector("#replay-history").hidden = false;
+    document.querySelector("#trace-fingerprint").textContent = "SHA-256 " + result.bug.fingerprint.slice(0, 12);
+    document.querySelector("#trace-link").href = new URL("/trace.json", result.bug.url);
+    play.hidden = false;
+    button.classList.add("secondary");
     status.textContent = "Both previews ready";
     button.firstChild.textContent = "Reopen repro ";
   } catch (error) {

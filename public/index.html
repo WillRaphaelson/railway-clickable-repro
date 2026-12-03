@@ -3,48 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The 4:30 handoff disappeared · Repro</title>
+  <title>Lane 06 · Checkout repro</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
-<body data-mode="local" data-gated="false">
+<body data-gated="false">
   <header class="top">
-    <a href="/repro/missing-evening-handoff" class="logo"><span aria-hidden="true">↻</span> Repro</a>
-    <span class="repo">Daybook / Shift schedule</span>
+    <a href="/repro/checkout-repeated-hour" class="logo"><span aria-hidden="true">✳</span> Night Market Grocery</a>
+    <span class="repo">Register incident / NM-0261</span>
   </header>
   <main>
     <section class="intro">
       <div class="intro-copy">
-        <p class="case">DAYBOOK / REPORT 014</p>
-        <h1>The 4:30 handoff disappeared.</h1>
-        <p class="report">“I opened Thursday again and the 4:30 handoff was gone. My teammate could still find it.”</p>
+        <p class="case">LANE 06 · CHICAGO</p>
+        <h1>The card was charged.<br>Lane 06 says it wasn’t.</h1>
+        <p class="report">“The processor shows $42.86. The customer is still standing here. Can we close the sale?”</p>
       </div>
       <form class="launch" id="launch">
         <div id="lock" hidden><label for="key">Preview access key</label><input id="key" type="password" autocomplete="off"></div>
         <button type="submit" id="open">Open repro <span aria-hidden="true">↗</span></button>
+        <button type="button" id="play" hidden>Replay both checkouts <span aria-hidden="true">▶</span></button>
       </form>
     </section>
 
     <div id="facts">
-      <span><strong>Report date</strong> Thu, Jan 15</span>
-      <span><strong>Time zone</strong> America/Los_Angeles</span>
-      <span><strong>Missing item</strong> Closeout handoff</span>
+      <span><strong>Basket</strong> NM-0261</span>
+      <span><strong>Fixture</strong> Fall back · Nov 1</span>
+      <span id="trace-count" hidden></span>
       <span id="status" role="status" aria-live="polite"></span>
     </div>
 
-    <section class="previews" aria-label="Compare the bug and the fix">
+    <section class="previews" aria-label="Compare the affected and patched checkouts">
       <article class="panel" id="bug">
         <div class="panel-head"><div><span class="indicator before"></span><h2>Affected build</h2></div><a hidden target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
-        <div class="panel-empty"><p>Open the repro to load the reported build.</p></div>
-        <iframe title="Schedule with the bug" hidden></iframe>
+        <div class="panel-empty"><p>Open the repro to load the affected register.</p></div>
+        <iframe title="Affected grocery checkout" hidden></iframe>
       </article>
       <article class="panel" id="fix">
         <div class="panel-head"><div><span class="indicator after"></span><h2>Patched build</h2></div><a hidden target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
-        <div class="panel-empty"><p>Open the repro to try the same inputs with the fix.</p></div>
-        <iframe title="Schedule with the fix" hidden></iframe>
+        <div class="panel-empty"><p>Open the repro to load the patched register.</p></div>
+        <iframe title="Patched grocery checkout" hidden></iframe>
       </article>
     </section>
-    <p class="hint">Change the time zone in either preview to test the same schedule from another location.</p>
+
+    <details id="replay-history" hidden>
+      <summary>Show how the register got here</summary>
+      <ol>
+        <li><strong>Earlier sales</strong> Cashier Nina opens, scans, authorizes, and captures 256 ordinary baskets.</li>
+        <li><strong>Suspended basket</strong> Nina suspends and resumes NM-0261, then removes a duplicate milk scan.</li>
+        <li><strong>Rewards corrected</strong> Nina links the old account, unlinks it, and attaches the current one.</li>
+        <li><strong>Manager approval</strong> Sam signs in and approves the shelf price before handing the register back.</li>
+        <li><strong>Two clocks</strong> The register authorizes at 01:59:58 CDT. The processor’s capture is timestamped 07:00:02 UTC.</li>
+      </ol>
+      <p><a id="trace-link" target="_blank" rel="noopener noreferrer">Download the replay JSON</a> <code id="trace-fingerprint"></code></p>
+    </details>
   </main>
 </body>
 </html>

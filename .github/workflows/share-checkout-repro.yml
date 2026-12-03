@@ -1,4 +1,4 @@
-name: Share Daybook repro
+name: Share grocery checkout repro
 on:
   workflow_dispatch:
     inputs:

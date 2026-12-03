@@ -3,7 +3,7 @@ if (!supplied) {
   console.error("Usage: node report.mjs https://your-repro-service.example [--warm]");
   process.exit(1);
 }
-const url = new URL("/repro/missing-evening-handoff", supplied);
+const url = new URL("/repro/checkout-repeated-hour", supplied);
 
 if (warm === "--warm") {
   const key = process.env.REPRO_LAUNCH_KEY;
@@ -18,9 +18,11 @@ if (warm === "--warm") {
   if (!preview.bug?.url || !preview.fix?.url) throw new Error("Expected two preview URLs.");
 }
 
-console.log(`The 4:30 handoff disappears from Thursday's schedule in America/Los_Angeles.
+console.log(`Lane 06 is still awaiting payment after the processor captures $42.86 during the Chicago clock change.
 
 [Open the repro and compare the fix](${url})
 
-Expected: Closeout handoff is visible at 4:30 PM on Jan 15.
-Observed: The affected build returns two handoffs and omits closeout.`);
+Open the repro and choose Replay both checkouts.
+
+Expected: The register marks the same basket paid.
+Observed: The affected register discards the capture as older than the authorization.`);
