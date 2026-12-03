@@ -30,7 +30,7 @@ Use an isolated Railway project for the demo. A preview joins that project's pri
 3. Open `/repro/missing-evening-handoff`, enter the launch key, and choose Open repro. You can generate a body for a pull request with `npm run report -- https://your-launcher.example`.
 4. To exercise recovery immediately, destroy both test previews from the sandbox dashboard, then choose Reopen repro from the same page. The launcher restores fresh sandboxes, restarts Daybook, and waits for both health checks before exposing the previews.
 
-The launcher can also use an authenticated local Railway CLI. Prepare the named checkpoint first, then run it with `REPRO_MODE=cli`, `REPRO_PROJECT_ID`, `REPRO_ENVIRONMENT_ID`, and `REPRO_LAUNCH_KEY`. This mode is useful when verifying the demo on your own computer with the CLI already linked.
+The launcher can also use an authenticated local Railway CLI. Set `REPRO_PROJECT_ID` and `REPRO_ENVIRONMENT_ID` for the demo, then run `npm run checkpoints:cli`. Start the launcher with the same IDs, `REPRO_MODE=cli`, and `REPRO_LAUNCH_KEY`. This is the setup used for the local launcher in the live browser test.
 
 After verification, destroy running test sandboxes and stop the launcher. The saved checkpoint can still be used for another run. Use a trusted repository and a verified, synthetic fixture before sharing a public preview.
 

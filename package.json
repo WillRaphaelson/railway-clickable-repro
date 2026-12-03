@@ -7,6 +7,7 @@
     "start": "node server.mjs",
     "test": "node --test",
     "checkpoints": "node prepare.mjs",
+    "checkpoints:cli": "node prepare-cli.mjs",
     "report": "node report.mjs"
   },
   "dependencies": { "railway": "3.20.3" }
