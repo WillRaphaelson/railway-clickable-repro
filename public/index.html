@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 4:30 handoff disappeared · Repro</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-mode="local" data-gated="false">
+  <header class="top">
+    <a href="/repro/missing-evening-handoff" class="logo"><span aria-hidden="true">↻</span> Repro</a>
+    <span class="repo">Daybook / Shift schedule</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="case">DAYBOOK / REPORT 014</p>
+        <h1>The 4:30 handoff disappeared.</h1>
+        <p class="report">“I opened Thursday again and the 4:30 handoff was gone. My teammate could still find it.”</p>
+      </div>
+      <form class="launch" id="launch">
+        <div id="lock" hidden><label for="key">Preview access key</label><input id="key" type="password" autocomplete="off"></div>
+        <button type="submit" id="open">Open repro <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+
+    <div id="facts">
+      <span><strong>Report date</strong> Thu, Jan 15</span>
+      <span><strong>Time zone</strong> America/Los_Angeles</span>
+      <span><strong>Missing item</strong> Closeout handoff</span>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+
+    <section class="previews" aria-label="Compare the bug and the fix">
+      <article class="panel" id="bug">
+        <div class="panel-head"><div><span class="indicator before"></span><h2>Affected build</h2></div><a hidden target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
+        <div class="panel-empty"><p>Open the repro to load the reported build.</p></div>
+        <iframe title="Schedule with the bug" hidden></iframe>
+      </article>
+      <article class="panel" id="fix">
+        <div class="panel-head"><div><span class="indicator after"></span><h2>Patched build</h2></div><a hidden target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
+        <div class="panel-empty"><p>Open the repro to try the same inputs with the fix.</p></div>
+        <iframe title="Schedule with the fix" hidden></iframe>
+      </article>
+    </section>
+    <p class="hint">Change the time zone in either preview to test the same schedule from another location.</p>
+  </main>
+</body>
+</html>

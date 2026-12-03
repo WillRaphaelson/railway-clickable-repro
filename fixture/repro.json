@@ -1,0 +1,13 @@
+{
+  "id": "missing-evening-handoff",
+  "title": "The 4:30 handoff disappeared",
+  "report": "It was on the schedule when I left the house. I opened Thursday again and the 4:30 handoff was gone. My teammate could still find it.",
+  "date": "2026-01-15",
+  "zone": "America/Los_Angeles",
+  "expectedId": "closeout",
+  "entries": [
+    { "id": "line-check", "at": "2026-01-15T18:15:00.000Z", "title": "Line check", "place": "Bay 02" },
+    { "id": "receiving", "at": "2026-01-15T21:00:00.000Z", "title": "Receiving handoff", "place": "North desk" },
+    { "id": "closeout", "at": "2026-01-16T00:30:00.000Z", "title": "Closeout handoff", "place": "Bay 04" }
+  ]
+}

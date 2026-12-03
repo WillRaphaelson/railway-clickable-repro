@@ -1,0 +1,31 @@
+name: Share Daybook repro
+on:
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: PR number in this repository
+        type: number
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Open both previews and post the permanent report link
+        env:
+          PR_NUMBER: ${{ inputs.pull_request }}
+          REPRO_LAUNCHER: ${{ vars.REPRO_LAUNCHER }}
+          REPRO_LAUNCH_KEY: ${{ secrets.REPRO_LAUNCH_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          node report.mjs "$REPRO_LAUNCHER" --warm > "$RUNNER_TEMP/repro.md"
+          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/repro.md"
